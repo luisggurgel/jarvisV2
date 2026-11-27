@@ -1,0 +1,13 @@
+[Unit]
+Description=Guarda Termico e de VRAM do Assistente Jarvis (RTX 4060)
+After=assistente-jarvis.service
+
+[Service]
+Type=simple
+Environment="PATH=/home/luis/.local/bin:/usr/bin"
+ExecStart=/home/luis/.local/bin/jarvis-thermal-guard.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

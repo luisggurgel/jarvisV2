@@ -1,0 +1,8 @@
+{
+  "name": "Jarvis · Acer Nitro V15",
+  "description": "Estudio de configuracao, geracao de artefatos e simulacao do assistente de voz offline Jarvis para Fedora Linux (Wayland/PipeWire) e RTX 4060 8GB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

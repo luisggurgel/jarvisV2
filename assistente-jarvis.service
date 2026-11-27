@@ -1,0 +1,20 @@
+[Unit]
+Description=Assistente Jarvis Offline
+After=pipewire.service pipewire-pulse.service sound.target
+
+[Service]
+Type=simple
+User=luis
+Environment="PATH=/home/luis/.local/bin:/usr/bin"
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+Environment="DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
+Environment="XDG_DATA_DIRS=/home/luis/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/home/luis/.local/share:/usr/local/share:/usr/share"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/luis/.local/share/jarvis-venv/bin/python /home/luis/.local/bin/assistente_jarvis.py
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=5
+Restart=no
+
+[Install]
+WantedBy=default.target
